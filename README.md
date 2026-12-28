@@ -2,7 +2,7 @@
 
 Robin Gounder (Vaionex Corporation) and Samuel Schmidt (Vaionex Corporation and Cornell University)
 
-**[Read the paper (PDF)](Holding%20out%20two%20people%20together%20changes%20the%20validation%20score%20of%20identical%20forecasts.pdf)** · [Editable manuscript](manuscript/article.tex) · [Build instructions](manuscript/README.md) · [Immutable release](https://github.com/Kohze/paired-forecast-validation/releases/tag/preprint-v1)
+**[Read the paper (PDF)](Holding%20out%20two%20people%20together%20changes%20the%20validation%20score%20of%20identical%20forecasts.pdf)** · [Zenodo](https://doi.org/10.5281/zenodo.25732217) · [Editable manuscript](manuscript/article.tex) · [Build instructions](manuscript/README.md) · [Immutable release](https://github.com/Kohze/paired-forecast-validation/releases/tag/preprint-v1.1)
 
 ## Abstract
 
