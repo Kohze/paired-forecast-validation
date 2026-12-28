@@ -1,0 +1,87 @@
+\input{layout}
+\newcommand{\running}{Gounder and Schmidt\enspace\textperiodcentered\enspace Research Article}
+\hypersetup{pdftitle={\papertitle},pdfauthor={Robin Gounder and Samuel Schmidt},pdfsubject={Research article}}
+\begin{document}
+\frontmatter{Research Article}
+\phantomsection\addcontentsline{toc}{section}{Abstract}
+\begin{abstract}
+\setlength{\parindent}{0pt}\noindent
+When predictions for two people are evaluated together, the outcome of each person can inform the other's forecast even if neither contributes to their own. We isolated the effect of this dependence by rearranging identical forecasts of gene-pair reversals after RNA reannotation into three pairing schedules. Across four studies, reciprocal training increased joint F1 by 9.39 to 17.15 percentage points when the other trainers differed, although individual F1 was identical by construction. In groups of six, the increase persisted across all 25 contrasts at fixed trainer overlap. Allowing overlap to change could reverse the effect when adjustments were capped. Among 68 forecasting rules, reciprocal validation selected larger adjustments that performed worse on joint holdout in all four original studies, with mixed results in additional muscle and skin samples. In a separate task predicting RNA detection at greater depth, even a partner measured with a different assay raised pooled joint F1 by about four points. Estimates of performance for two previously unseen people can thus depend on which observations were withheld together.
+\end{abstract}
+{\small\textbf{Keywords}\quad cross-validation, paired prediction, information leakage, RNA sequencing\par}
+\mainhead{Introduction}
+A forecast for a new participant is usually evaluated by excluding that participant's observations from the data used to train the model. When a decision depends on predictions for two people, applying this rule separately to each person leaves an important route by which information can pass between them. The outcome of the first person can inform the forecast for the second, and vice versa, although neither outcome would be available if both people arrived together.
+
+The distinction between familiar and unseen inputs is central to the validation of models that predict relationships between pairs \cite{23223166,24348517}. In studies of discrimination, leave-pair-out methods withhold both members of a comparison from training \cite{AI,30126322}. More generally, estimates of performance can depend on the composition of small training sets \cite{17764577,37127679,41313770}, information leakage \cite{38418819} and the aggregation of scores across folds \cite{F1}. The observation that classifiers can fail together even when their individual accuracies are similar \cite{DIVERSITY} raises a related question for validation. How much can the joint score change when every individual forecast is held fixed?
+
+We address this question by predicting which changes in gene-pair order after reannotation will recur in two people. By rearranging the same forecasts into pairs, we isolate the contribution of reciprocal training to the joint score and examine whether it influences the choice of forecasting rule. We then test the same principle when predicting RNA detection across assays.
+\clearpage
+\mainhead{Results}
+\subhead{Identical individual forecasts give different joint scores}
+Within each paired expression contrast, we formed groups of four people for whom the earlier annotation was available. To predict the effect of reannotation on each gene in one person, we added the mean change observed in two other people to that person's original value. This gave 12 individual forecasts per quartet. For each of six possible test pairs, we used two assignments under each of three schedules, so that every individual forecast appeared exactly twice in each schedule (Fig. 1a).
+
+\fig{1}{The pairing of forecasts changes which successes count together}{\textbf{a}, Each row shows one training assignment. Exchanging C and D gives the second assignment for each of the six possible test pairs. Red letters mark a test person whose outcome enters the other forecast. \textbf{b}, Joint F1 compares the predicted and observed intersections of directed reversals, whereas individual F1 pools single-person counts and remains unchanged across schedules. The airway result comes from a single quartet.}
+
+In GSE107011, the study with the most contrasts, the increase in joint F1 largely reflected a reduction in calls supported in neither person. With distinct outside trainers, reciprocal training reduced these calls from 8.85 million to 1.12 million, while calls supported in both people increased from 12.75 million to 13.26 million. Joint F1 rose from 46.81\% to 60.64\%, compared with 58.44\% when the two forecasts shared one outside trainer. These counts average over assignments and reuse people and genes.
+\clearpage
+\subhead{Separating partner information from trainer overlap}
+Within a quartet, gaining access to a partner's outcome also reduces the number of trainers the two forecasts share. To separate these effects, we formed 50 groups of six people and enumerated 1,500 assignments per group. With zero or one trainer in common, reciprocal use increased joint F1 relative to no partner use in all 25 contrasts (Fig. 2a). One-way use gave intermediate pooled scores.
+
+\fig{2}{Partner information affects both evaluation and model choice}{\textbf{a}, Each line holds trainer overlap fixed in groups of six and gives equal weight to each individual prediction. All three vertical axes span the same number of points, with a lower origin for skin. \textbf{b}, Difference in joint holdout F1 between rules selected in other studies by reciprocal validation and by joint holdout, in percentage points (pp). Negative values favour joint selection. The first three labels are GEO series numbers, and all skin quartets come from one study.}
+
+With no shared trainers, reciprocal use increased joint F1 from 63.73\% to 71.26\% in GSE60424 and from 60.91\% to 68.85\% in GSE133822. The increase in skin, from 0.64\% to 12.72\%, occurred against a much lower baseline. The comparison at zero overlap serves as a diagnostic control because it uses different trainers for the two forecasts. Applying a single fitted model to two new people corresponds to sharing both trainers.
+\clearpage
+\subhead{A restricted update reveals a reversal in the comparison}
+Restricting the predicted change for each gene to $[-1,1]$ log$_2$ units altered the comparison in three studies. In quartets, reciprocal training with distinct outside trainers now lowered F1 relative to joint holdout in GSE107011 (1.74\% to 1.46\%), GSE60424 (3.22\% to 3.09\%) and GSE133822 (2.37\% to 2.05\%). Airway retained a small increase, and widening the interval to $[-2,2]$ restored the increase in all four studies. A cap of 0.5 precluded joint calls in these data. Permuting changes across genes gave mean F1 below 0.23\% in every study and schedule.
+
+The six-person design allowed us to trace this change in direction to the choice of comparator. With the unit cap, changing from two common trainers and no partner use to zero common trainers and reciprocal use reduced F1 in GSE60424 from 3.37\% to 3.24\%. Keeping overlap at zero instead gave an increase from 2.87\% to 3.24\%. In GSE133822 the analogous starting values of 2.37\% and 1.79\% likewise fell on opposite sides of the final score of 2.05\%. At these low absolute scores, the reduction in trainer overlap could outweigh the effect of partner use.
+
+\subhead{Validation changes which adjustment is selected}
+To test whether the validation schedule could influence model choice, we compared 68 variants of the update, selecting a rule in other studies before evaluating it by joint holdout in the omitted study. Joint selection consistently favoured the unscaled, uncapped mean update, whereas reciprocal selection with distinct outside trainers favoured uncapped multipliers of 1.10 for the three blood studies and 1.05 for airway. The selected rules lost 0.29 to 2.31 percentage points of held-out F1 relative to the unscaled rule (Fig. 2b).
+
+Using all four original studies for selection gave multipliers of 1.00 under joint holdout and 1.10 under reciprocal validation. In three skin quartets, switching to the larger multiplier changed held-out F1 by $-0.11$, $-3.59$ and $+0.50$ points. In one muscle quartet the small gain of 0.04 points was measured against a baseline of 0.07\%, with only two joint hits among 3,378 predictions. The clipping results motivated this search, by which point the grid and the studies were already known. The consequences for model choice are therefore retrospective, and prospective performance remains open.
+\clearpage
+\subhead{Partner information can cross assay boundaries}
+To examine whether a change of assay weakens the dependence between forecasts, we used two single-cell RNA assays from the same eight donors in \Acc{GSE164378} \cite{34062119}. Here we predicted which gene pairs would reverse their relative detection across two cell classes as sampling increased from 100 to 3,000 tags per cell. We used the companion study's expected detection probabilities \cite{MSE} and selected genes independently of its list of reversals.
+
+\fig{3}{Testing the same people with two assays}{\textbf{a}, Pooled F1 across 15 cell-class comparisons for each test assay, with no trainers shared between forecasts. \textbf{b}, Reciprocal minus no partner use in percentage points with trainers from the same assay as the test (horizontal) or the other assay (vertical). The dashed line marks equality. The difference was undefined for CD4 versus CD8 T cells in both test assays, leaving 28 comparisons that share eight people.}
+
+For each of 15 class pairs, we ranked genes by their lowest mean detection at 100 tags across both classes and eight donors, averaging three visits equally. For the first 1,000 genes, we defined the effect as the difference in log$_2$ detection between classes. We enumerated all 12,348 allocations of two trainers per forecast across the 28 test pairs. In ten of the 240,000 combinations of gene, donor and contrast, missing detection in the other assay left the training effect undefined, and we assigned a change of zero.
+
+Using the same assay, reciprocal training raised joint F1 in all 28 evaluable comparisons at either fixed overlap. When the partner was measured with the other assay, the pooled gains at zero overlap fell to 3.85 and 4.13 points (Fig. 3). The pooled effect concealed an exception for B versus CD8 T cells in the $3'$ assay, where F1 fell from 12.82\% to 8.53\% across just four joint targets.
+\clearpage
+\mainhead{Discussion}
+The relevant validation unit depends on what will be known when a prediction is made. If two people arrive together with neither outcome known, a forecast for one cannot draw on the other's observed change. One-way use may be appropriate when a partner has already been measured. A related analysis holds single-call distributions fixed while varying the calibration readings shared between measurements \cite{MSC}. Here the individual forecasts themselves remain fixed, allowing us to isolate how their pairing changes the joint decision.
+
+A simple identity helps explain why reciprocal training can eliminate a class of joint failures. For a fixed gene pair let $x_i$ and $y_i$ be the old and new differences in effects for person $i$. With one reciprocal trainer per person, the forecasts obey
+\[
+ \widehat y_i=x_i+y_j-x_j,\qquad
+ \widehat y_j=x_j+y_i-x_i,\qquad
+ \widehat y_i+\widehat y_j=y_i+y_j.
+\]
+If both forecasts are at most $-m$, their sum requires at least one actual difference to be at most $-m$. As the original directions are observed, a jointly predicted reversal cannot fail in both people when only the margins matter. Using the full set of deposited identifiers for this one-trainer check, we observed no such failures across the original four studies. Requiring adequate signal after the update removed this guarantee, leaving 490,528 joint calls unsupported in both people in GSE107011. With that requirement, one-trainer joint F1 was 45.24\% with distinct outside trainers, 54.23\% with one-way use and 69.63\% with reciprocal use. The identity places no lower bound on the number correct in both people.
+
+An audit of every individual prediction and outcome could miss a change of schedule because the same forecasts appear equally often under each design. Reporting the identities of the training units for each test pair would make this dependence visible. The size of the effect is harder to generalize. We used a deliberately simple rule and a retrospective gene panel, with genes, cell classes and people recurring across contrasts. The large number of directed comparisons relative to the number of participants precludes interpreting these counts as independent evidence for a population error rate or a universal inflation factor.
+
+\mainhead{Methods}
+\subhead{Data and grouping}
+We used paired measurements from \Acc{GSE107011}, \Acc{GSE60424}, \Acc{GSE133822} and \Acc{GSE52778} \cite{30726743,30528453,25314013,31484735,24926665}. Within each label pair we ordered shared people by a deterministic hash of study key and unit and took successive complete groups of four, discarding the remainder. This procedure yielded 406, 78, 9 and 1 groups, respectively, with possible reuse of participants across contrasts. In GSE60424, the two visits in a treatment study had different identifiers. We therefore excluded all three post-treatment identifiers to reduce the risk of testing on a person already represented in training. Restoring those identifiers gave 93 quartets and changed joint holdout and reciprocal F1 from 61.84\% and 71.22\% to 63.68\% and 72.32\%, respectively.
+\clearpage
+\subhead{Additional comparisons}
+From \Acc{GSE60590} we took the first four numeric identifiers among seven with single runs paired before and after training in the trained leg \cite{25484259,27657503}. From \Acc{GSE67785} we took the first twelve of fourteen single-run pairs of lesional and nonlesional skin \cite{26251673}. We used these groups for exploratory analyses. Regrouping GSE60424, GSE133822 and the twelve skin donors yielded 42, 6 and 2 complete groups, respectively, retaining numerical order for skin.
+
+\subhead{Forecasts and targets}
+We integrated recount3 coverage over exon unions in comprehensive GENCODE releases 26 and 50 \cite{34844637,39565199}. We used the same fixed scale as the companion study of starting populations \cite{MSA}, dividing by the release-26 sum over 63,437 recount3 identifiers shared with release 29 and multiplying by a million. We retained genes persistently coding across the release series with at least one scaled unit in both labels for everyone in a group at release 26. As identifying persistent coding status requires information from later annotations, this experiment is retrospective.
+
+Within each person, the effect was the difference in log$_2$ signal across labels, flooring new values at one. For each gene we added the mean change in the trainers' effects to the person's own old effect. A directed prediction required the first gene's old effect to exceed the second by at least 0.5 and its predicted new effect to be smaller by at least 0.5. We applied the same conditions to observed values and additionally required signal of at least one for both genes in both new samples. Predictions that failed this measurement requirement still counted towards cost.
+
+\subhead{Scoring and model comparison}
+For predicted lists $P_i,P_j$ and observed lists $T_i,T_j$, let $P=P_i\cap P_j$ and $T=T_i\cap T_j$. We report $200\sum |P\cap T|/\sum (|P|+|T|)$ in percent, averaging counts over assignments per test pair before pooling. In groups of six, each person had ten possible trainer pairs. After grouping assignments by partner use and the number of shared trainers, we verified uniform multiplicity of all 60 forecasts and 15 test pairs within each group of assignments.
+
+We multiplied the mean change by 0.60 through 1.40 in steps of 0.05, then optionally capped its absolute value at 1.5, 2 or 3. We maximised the equal-study mean F1, resolving ties toward unity then wider limits. In 20 negative controls per quartet a common permutation reassigned the changes to genes. The four-person example in \texttt{example.py} uses one gene pair with an initial difference of 0.5 for each person and new differences of $-1.5,-1.5,0.5,0.5$. Although each of the 12 forecasts occurs twice, the held-out schedule finds neither assigned joint target in ten calls, whereas reciprocal training finds both in eight calls, giving F1 of 40\%.
+
+\subhead{A nonlinear forecast of detection}
+To assess dependence on the mean update, we repeated the eight-person comparison using only the nearer trainer for each gene, measuring distance by the absolute difference in shallow effects and averaging changes at ties. With no shared trainer, reciprocal use increased pooled F1 from 68.48\% to 73.57\% in the $3'$ assay and from 66.00\% to 71.90\% in the $5'$ assay. The increase extended to 27 of 28 evaluable contrasts. The exception was again B versus CD8 T cells in the $3'$ assay, where the score fell by 0.93 points. The pooled direction held on panels of 500 and 2,000 genes. Scripts and assignment counts accompany the article.
+\clearpage
+\smallbib\input{references}\closebib
+\end{document}

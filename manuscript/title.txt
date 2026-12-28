@@ -1,0 +1,2 @@
+Holding out two people together changes the validation score of identical forecasts
+Joint validation of paired forecasts
