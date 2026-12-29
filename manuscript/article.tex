@@ -81,7 +81,11 @@ For predicted lists $P_i,P_j$ and observed lists $T_i,T_j$, let $P=P_i\cap P_j$ 
 We multiplied the mean change by 0.60 through 1.40 in steps of 0.05, then optionally capped its absolute value at 1.5, 2 or 3. We maximised the equal-study mean F1, resolving ties toward unity then wider limits. In 20 negative controls per quartet a common permutation reassigned the changes to genes. The four-person example in \texttt{example.py} uses one gene pair with an initial difference of 0.5 for each person and new differences of $-1.5,-1.5,0.5,0.5$. Although each of the 12 forecasts occurs twice, the held-out schedule finds neither assigned joint target in ten calls, whereas reciprocal training finds both in eight calls, giving F1 of 40\%.
 
 \subhead{A nonlinear forecast of detection}
-To assess dependence on the mean update, we repeated the eight-person comparison using only the nearer trainer for each gene, measuring distance by the absolute difference in shallow effects and averaging changes at ties. With no shared trainer, reciprocal use increased pooled F1 from 68.48\% to 73.57\% in the $3'$ assay and from 66.00\% to 71.90\% in the $5'$ assay. The increase extended to 27 of 28 evaluable contrasts. The exception was again B versus CD8 T cells in the $3'$ assay, where the score fell by 0.93 points. The pooled direction held on panels of 500 and 2,000 genes. Scripts and assignment counts accompany the article.
-\clearpage
+To assess dependence on the mean update, we repeated the eight-person comparison using only the nearer trainer for each gene, measuring distance by the absolute difference in shallow effects and averaging changes at ties. With no shared trainer, reciprocal use increased pooled F1 from 68.48\% to 73.57\% in the $3'$ assay and from 66.00\% to 71.90\% in the $5'$ assay. The increase extended to 27 of 28 evaluable contrasts. The exception was again B versus CD8 T cells in the $3'$ assay, where the score fell by 0.93 points. The pooled direction held on panels of 500 and 2,000 genes. \clearpage
+\subhead{Data and code availability}
+The release includes figure tables, a four-person example and a Python script that recalculates joint F1 from the pooled counts. The full processing workflow is outside this release.
+
+\subhead{AI assistance}
+OpenAI Codex assisted with study design, literature review, programming, data analysis, figure preparation, interpretation and manuscript drafting and revision.
 \smallbib\input{references}\closebib
 \end{document}
